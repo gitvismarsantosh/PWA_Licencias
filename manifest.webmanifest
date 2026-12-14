@@ -1,0 +1,10 @@
+{
+  "name": "Administración de Licencias · Ventas QR",
+  "short_name": "Licencias VQ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fb",
+  "theme_color": "#0b5ca8",
+  "icons": []
+}
