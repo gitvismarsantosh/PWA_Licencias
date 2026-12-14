@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5ca8"><meta name="description" content="Administradora local de licencias de Ventas QR">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+<title>Licencias · Ventas QR</title>
+</head>
+<body>
+<div id="app">
+  <header class="topbar"><div class="brand"><span class="brandmark">VQ</span><div><b>VENTAS QR</b><small>Administración de licencias</small></div></div><button id="lockBtn" class="ghost hidden">Bloquear</button></header>
+  <section id="setupView" class="auth-view hidden">
+    <div class="auth-card"><div class="brandmark large">VQ</div><h1>Configurar administrador</h1><p>Esta PWA funciona localmente en este dispositivo. Crea una contraseña maestra segura.</p>
+      <label>Contraseña maestra<input id="setupPass" type="password" minlength="12" autocomplete="new-password" placeholder="Mínimo 12 caracteres"></label>
+      <label>Repetir contraseña<input id="setupPass2" type="password" autocomplete="new-password"></label>
+      <button id="setupBtn" class="primary full">Crear bóveda segura</button><p class="hint">La contraseña protege la clave privada que firma las licencias. No se puede recuperar si se pierde.</p>
+    </div>
+  </section>
+  <section id="loginView" class="auth-view hidden"><div class="auth-card"><div class="brandmark large">VQ</div><h1>Acceso del administrador</h1><p>Introduce la contraseña maestra para desbloquear la bóveda.</p><label>Contraseña<input id="loginPass" type="password" autocomplete="current-password"></label><button id="loginBtn" class="primary full">Desbloquear</button><p id="loginError" class="error"></p></div></section>
+  <div id="mainView" class="shell hidden">
+    <aside class="sidebar"><div class="side-label">ADMINISTRACIÓN</div>
+      <button class="nav active" data-page="dashboard">⌂ <span>Inicio</span></button>
+      <button class="nav" data-page="clients">♙ <span>Clientes</span></button>
+      <button class="nav" data-page="devices">▣ <span>Dispositivos</span></button>
+      <button class="nav" data-page="requests">⇄ <span>Solicitudes</span></button>
+      <button class="nav" data-page="licenses">✓ <span>Licencias</span></button>
+      <button class="nav" data-page="history">▤ <span>Historial</span></button>
+      <button class="nav" data-page="backup">◫ <span>Copias de seguridad</span></button>
+      <button class="nav" data-page="settings">⚙ <span>Configuración</span></button>
+      <div class="side-foot">Modo local · Sin servidor</div>
+    </aside>
+    <main class="content"><div class="mobile-title" id="pageTitle">Inicio</div><div id="page"></div></main>
+  </div>
+  <div id="toast" role="status" class="toast"></div>
+  <input id="fileImport" type="file" accept=".json,application/json" hidden>
+</div>
+<script src="./app.js"></script>
+</body></html>
